@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Public Documentation Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root { --bg:#0B0E14; --surface:#111622; --border:#1E2638; --text:#E6EDF3; --muted:#94A3B8; --accent:#6366F1; --cyan:#22D3EE; }
+[data-theme="light"] { --bg:#F8FAFC; --surface:#FFFFFF; --border:#E2E8F0; --text:#0F172A; --muted:#475569; --accent:#4F46E5; --cyan:#0891B2; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+header { max-width:1040px; width:100%; margin:0 auto; padding:24px 20px; display:flex; align-items:center; justify-content:space-between; }
+.brand { font-weight:800; font-size:15px; display:flex; align-items:center; gap:9px; }
+.dot { width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--cyan)); }
+.btn { background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 11px; cursor:pointer; font-size:12px; font-weight:600; }
+main { max-width:1040px; width:100%; margin:0 auto; padding:28px 20px 64px; flex:1; }
+h1 { font-size:clamp(28px,4vw,42px); margin:0 0 10px; letter-spacing:-0.02em; }
+.sub { color:var(--muted); font-size:16px; max-width:620px; margin:0 0 32px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+.card {
+  display:block; text-decoration:none; color:inherit;
+  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.card:hover { transform:translateY(-3px); border-color:var(--cyan); }
+.pill { display:inline-block; font-size:11px; font-weight:700; color:var(--cyan); background:color-mix(in srgb,var(--accent) 16%,transparent); border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); border-radius:999px; padding:3px 10px; margin-bottom:12px; }
+.card h2 { margin:0 0 8px; font-size:20px; }
+.card p { margin:0 0 14px; font-size:14px; color:var(--muted); line-height:1.55; }
+.cta { font-size:13px; font-weight:700; color:var(--cyan); }
+.card.soon { opacity:0.6; pointer-events:none; }
+footer { text-align:center; padding:20px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>Public Docs Hub</div>
+  <button class="btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+</header>
+<main>
+  <h1>Product User Guides</h1>
+  <p class="sub">Interactive, AI-enhanced documentation automatically synced from private repositories with zero secret leakage.</p>
+  <div class="grid">
+    <a class="card" href="./quantdesk/">
+      <span class="pill">LIVE · AUTO-SYNCED</span>
+      <h2>QuantDesk IN</h2>
+      <p>Plain-English investor guide covering Market Pulse, Unified NSE+BSE Search, Cyclic Portfolio Monitor, Watchlist Entry Timing Radar, AI Brain &amp; ReAct Traces, Backtest Studio, Options Lab, and Offline-First Mobile App.</p>
+      <span class="cta">Open Interactive Guide →</span>
+    </a>
+    <div class="card soon">
+      <span class="pill">COMING SOON</span>
+      <h2>ASK-HQ</h2>
+      <p>Home server command center, LLM reliability monitor, media automation, and operational user guide.</p>
+      <span class="cta">Planned</span>
+    </div>
+  </div>
+</main>
+<footer>Auto-published via GitHub App installation tokens &amp; GitHub Pages</footer>
+<script>
+const root=document.documentElement, btn=document.getElementById('themeBtn');
+const saved=localStorage.getItem('docs-theme')||'dark';
+root.setAttribute('data-theme',saved); btn.textContent=saved==='light'?'🌙':'☀️';
+btn.onclick=()=>{const n=root.getAttribute('data-theme')==='light'?'dark':'light';root.setAttribute('data-theme',n);localStorage.setItem('docs-theme',n);btn.textContent=n==='light'?'🌙':'☀️';};
+</script>
+</body>
+</html>
