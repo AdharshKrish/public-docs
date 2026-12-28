@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="source-sha256" content="ae98afcd5a20e5a44b5c4cbec7739026fee5b5b768cfe681b7d62ba231518cf8" />
+<meta name="description" content="Complete, plain-English guide to QuantDesk IN." />
+<title>QuantDesk IN — Complete User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #0B0E14;
+  --surface: #111622;
+  --surface-2: #161C2C;
+  --border: #1E2638;
+  --text: #E6EDF3;
+  --muted: #94A3B8;
+  --accent: #6366F1;
+  --cyan: #22D3EE;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #F43F5E;
+  --code-bg: #080A10;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+[data-theme="light"] {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --muted: #475569;
+  --accent: #4F46E5;
+  --cyan: #0891B2;
+  --emerald: #059669;
+  --amber: #D97706;
+  --rose: #E11D48;
+  --code-bg: #0F172A;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.68;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+p, li, td, .callout, .tldr-bar { overflow-wrap: anywhere; }
+.mermaid svg { max-width: 100%; height: auto; }
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: 60px; padding: 0 20px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; color: var(--text); white-space: nowrap; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--cyan)); box-shadow: 0 0 12px var(--cyan); }
+.top-actions { display: flex; align-items: center; gap: 8px; flex: 1; justify-content: flex-end; max-width: 520px; }
+.search-input {
+  flex: 1; max-width: 280px; height: 34px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); padding: 0 12px; font-size: 13px; outline: none;
+}
+.search-input:focus { border-color: var(--accent); }
+.icon-btn {
+  height: 34px; min-width: 34px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.icon-btn:hover { border-color: var(--accent); }
+.toc-toggle { display: none; }
+
+/* Layout */
+.shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); max-width: 1380px; margin: 0 auto; gap: 28px; padding: 24px 20px 64px; }
+.sidebar {
+  position: sticky; top: 82px; align-self: start;
+  max-height: calc(100vh - 104px); overflow-y: auto;
+  padding-right: 10px;
+}
+.toc-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 10px; }
+.toc-link {
+  display: block; padding: 7px 10px; margin-bottom: 2px;
+  border-radius: 7px; font-size: 13px; color: var(--muted);
+  border-left: 2px solid transparent; transition: all .15s ease;
+}
+.toc-link:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+.toc-link.active { color: var(--text); background: var(--surface-2); border-left-color: var(--cyan); font-weight: 600; }
+
+main { min-width: 0; }
+
+/* Hero */
+.hero {
+  background: radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--surface);
+  border: 1px solid var(--border); border-radius: 18px;
+  padding: 32px; box-shadow: var(--shadow); margin-bottom: 22px;
+}
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
+.ai-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--cyan);
+}
+.ai-pill.fallback { color: var(--muted); }
+.hero h1 { margin: 0 0 10px; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
+.hero-tagline { margin: 0 0 18px; font-size: 16px; color: var(--muted); max-width: 720px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+}
+
+/* Grids */
+.glance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; transition: transform .18s ease, border-color .18s ease;
+}
+.feature-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--cyan) 55%, var(--border)); }
+.feat-icon {
+  width: 34px; height: 34px; border-radius: 9px; margin-bottom: 10px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--cyan); display: flex; align-items: center; justify-content: center;
+}
+.feat-icon svg { width: 18px; height: 18px; }
+.feature-card h3 { margin: 0 0 6px; font-size: 14px; }
+.feature-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+.steps-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 26px; }
+.step-card {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.step-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-card h4 { margin: 0 0 3px; font-size: 13px; }
+.step-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+/* Sections */
+.doc-section {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 26px 28px; margin-bottom: 20px; box-shadow: var(--shadow);
+}
+.doc-section.hidden-search { display: none; }
+.sec-heading { margin: 0 0 14px; font-size: 22px; letter-spacing: -0.015em; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.anchor { color: var(--muted); opacity: 0.4; font-weight: 400; font-size: 18px; }
+.anchor:hover { opacity: 1; color: var(--cyan); text-decoration: none; }
+.doc-section h3 { margin: 22px 0 8px; font-size: 16px; color: var(--text); }
+.doc-section h4 { margin: 16px 0 6px; font-size: 14px; color: var(--cyan); }
+.tldr-bar {
+  background: color-mix(in srgb, var(--cyan) 10%, transparent);
+  border-left: 3px solid var(--cyan); padding: 10px 14px; border-radius: 0 10px 10px 0;
+  font-size: 13px; margin-bottom: 16px; color: var(--text);
+}
+
+/* Callouts */
+.callout {
+  padding: 12px 16px; border-radius: 10px; margin: 14px 0; font-size: 13.5px;
+  border: 1px solid var(--border); border-left-width: 4px;
+}
+.callout-tip { background: color-mix(in srgb, var(--emerald) 10%, transparent); border-left-color: var(--emerald); }
+.callout-warning { background: color-mix(in srgb, var(--amber) 11%, transparent); border-left-color: var(--amber); }
+.callout-info { background: color-mix(in srgb, var(--accent) 10%, transparent); border-left-color: var(--accent); }
+
+/* Diagrams */
+.diagram-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin: 16px 0; overflow-x: auto;
+}
+.diag-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); margin-bottom: 10px; }
+.diag-cap { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: center; }
+.mermaid { text-align: center; margin: 0; font-family: 'Inter', sans-serif; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 14px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { background: var(--surface-2); text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--border); }
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+
+/* Code */
+code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.88em; padding: 2px 6px; border-radius: 5px;
+  background: var(--surface-2); color: var(--cyan);
+}
+.code-wrap { margin: 14px 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--code-bg); }
+.code-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 12px; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 11px; font-family: 'JetBrains Mono', monospace; color: #94A3B8;
+}
+.copy-btn {
+  background: rgba(99,102,241,0.18); color: #E2E8F0; border: 1px solid rgba(99,102,241,0.4);
+  border-radius: 5px; padding: 2px 8px; font-size: 11px; cursor: pointer;
+}
+.code-wrap pre { margin: 0; padding: 14px; overflow-x: auto; }
+.code-wrap code { background: transparent; color: #E2E8F0; padding: 0; font-size: 12.5px; }
+
+ul, ol { padding-left: 22px; margin: 10px 0; }
+li { margin: 6px 0; }
+.step-list li { padding-left: 4px; }
+
+footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 12px; }
+
+@media (max-width: 960px) {
+  .shell { grid-template-columns: 1fr; padding: 16px 14px 48px; }
+  .toc-toggle { display: inline-flex; }
+  .sidebar {
+    display: none; position: fixed; top: 60px; left: 0; right: 0; bottom: 0;
+    background: var(--bg); z-index: 35; padding: 18px 20px; max-height: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar.open { display: block; }
+  .hero { padding: 22px; }
+  .doc-section { padding: 20px 18px; }
+  .search-input { max-width: 112px; min-width: 0; padding: 0 8px; font-size: 12px; }
+  .topbar { padding: 0 12px; gap: 6px; }
+  .brand { font-size: 13px; gap: 6px; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { min-width: 0; gap: 5px; }
+  .icon-btn { padding: 0 8px; font-size: 11px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../"><span class="brand-dot"></span>QuantDesk IN</a>
+  <div class="top-actions">
+    <input id="docSearch" class="search-input" type="search" placeholder="Filter sections…" aria-label="Search documentation" />
+    <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark/light theme">☀️</button>
+    <button type="button" class="icon-btn toc-toggle" id="tocToggle" aria-label="Toggle contents">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="toc-title">On This Page</div>
+    <a class="toc-link" href="#1-what-quantdesk-in-does" data-target="1-what-quantdesk-in-does">1. What QuantDesk IN Does</a>
+<a class="toc-link" href="#2-getting-started-passkeys-mobile-setup" data-target="2-getting-started-passkeys-mobile-setup">2. Getting Started, Passkeys &amp; Mobile Setup</a>
+<a class="toc-link" href="#3-finding-any-stock-unified-nse-bse-search" data-target="3-finding-any-stock-unified-nse-bse-search">3. Finding Any Stock (Unified NSE + BSE Search)</a>
+<a class="toc-link" href="#4-reading-the-market-regime-banner" data-target="4-reading-the-market-regime-banner">4. Reading the Market Regime Banner</a>
+<a class="toc-link" href="#5-managing-portfolios-the-cyclic-portfolio-monitor" data-target="5-managing-portfolios-the-cyclic-portfolio-monitor">5. Managing Portfolios &amp; the Cyclic Portfolio Monitor</a>
+<a class="toc-link" href="#6-how-the-ai-equity-trader-desk-works-multi-day-lifecycle" data-target="6-how-the-ai-equity-trader-desk-works-multi-day-lifecycle">6. How the AI Equity Trader Desk Works (Multi-Day Lifecycle)</a>
+<a class="toc-link" href="#7-mastering-the-chart-workspace-web-mobile" data-target="7-mastering-the-chart-workspace-web-mobile">7. Mastering the Chart Workspace (Web &amp; Mobile)</a>
+<a class="toc-link" href="#8-scanners-on-chart-backtesting" data-target="8-scanners-on-chart-backtesting">8. Scanners &amp; On-Chart Backtesting</a>
+<a class="toc-link" href="#9-auditing-the-equity-bot-paper-trading-scorecard" data-target="9-auditing-the-equity-bot-paper-trading-scorecard">9. Auditing the Equity Bot (Paper-Trading Scorecard)</a>
+<a class="toc-link" href="#10-learning-multi-day-options-with-the-silent-shadow-options-lab" data-target="10-learning-multi-day-options-with-the-silent-shadow-options-lab">10. Learning Multi-Day Options with the Silent Shadow Options Lab</a>
+<a class="toc-link" href="#11-offline-mode-family-accounts-admin-tools" data-target="11-offline-mode-family-accounts-admin-tools">11. Offline Mode, Family Accounts &amp; Admin Tools</a>
+<a class="toc-link" href="#12-daily-5-minute-routine-alerts-troubleshooting-faq" data-target="12-daily-5-minute-routine-alerts-troubleshooting-faq">12. Daily 5-Minute Routine, Alerts &amp; Troubleshooting FAQ</a>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="hero-meta">
+        <span class="ai-pill fallback">Standard Interactive Build</span>
+        <span>21 min read</span>
+        <span>·</span>
+        <span>4,670 words</span>
+        <span>·</span>
+        <span>Updated Dec 28, 2026</span>
+      </div>
+      <h1>QuantDesk IN — Complete User Guide</h1>
+      <p class="hero-tagline">Complete, plain-English guide to QuantDesk IN.</p>
+      <div class="badge-row"><span class="badge">NSE + BSE</span><span class="badge">Zero-LLM Math</span><span class="badge">Offline-First</span><span class="badge">Auto-Synced</span></div>
+    </div>
+
+    <section class="glance-grid"><div class="feature-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2"/></svg></div><h3>Cyclic Portfolio Monitor</h3><p>Automatic Stop Loss, Target 1/2, Add-More zones &amp; 2026 Indian tax previews.</p></div><div class="feature-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div><h3>Glass-Box Charts</h3><p>Multi-timeframe LWC v5 charts with archetypes, zone bands &amp; Delivery %.</p></div><div class="feature-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83m0-14.14l-2.83 2.83m-8.48 8.48l-2.83 2.83"/></svg></div><h3>AI Brain &amp; ReAct Traces</h3><p>Auditable multi-day equity research with Bull/Bear scorecards &amp; BSE citations.</p></div><div class="feature-card"><div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Shadow Options Lab</h3><p>Strictly paper-only options simulator with live OI walls &amp; Black-Scholes payoff.</p></div></section>
+    <section class="steps-strip"><div class="step-card"><div class="step-num">1</div><div><h4>Enroll Passkey</h4><p>Open your invite link and register Fingerprint / Face ID login.</p></div></div><div class="step-card"><div class="step-num">2</div><div><h4>Pair Mobile App</h4><p>Scan the QR code from Web Settings to connect Android v1.3.0.</p></div></div><div class="step-card"><div class="step-num">3</div><div><h4>Import Portfolio</h4><p>Upload broker screenshots or CSVs — complete with sanity checks.</p></div></div><div class="step-card"><div class="step-num">4</div><div><h4>Review Daily Pulse</h4><p>Check Regime, Breadth, Sector Heatmap &amp; Cyclic Monitor signals.</p></div></div></section>
+    
+    <section class="doc-section"><p>Welcome to <strong>QuantDesk IN</strong> — your personal research, charting, screening, and portfolio companion for Indian equities (NSE &amp; BSE), complete with an automatic <strong>Cyclic Portfolio Monitor</strong>, <strong>Screenshot Holdings Import</strong>, a multi-day <strong>AI Equity Trader Desk</strong>, and a safe, paper-only <strong>Shadow Options Lab</strong>.</p>
+<p>This guide is written in plain English for investors and traders with <strong>zero software background</strong>.</p></section>
+    <section class="doc-section" id="1-what-quantdesk-in-does" data-section-title="1. what quantdesk in does"><h2 class="sec-heading"><a class="anchor" href="#1-what-quantdesk-in-does">#</a>1. What QuantDesk IN Does</h2><p>QuantDesk IN brings five everyday investing tools together under one roof so you don&#x27;t have to juggle ten apps and spreadsheets:</p>
+<div class="table-wrap"><table><thead><tr><th>Pillar</th><th>What It Gives You</th></tr></thead><tbody><tr><td><strong>1. Smart Portfolio &amp; Cyclic Monitor</strong></td><td>Tracks all your NSE stocks, BSE stocks, ETFs, and Mutual Funds. Automatically calculates <strong>Stop Loss</strong>, <strong>Target 1 &amp; Target 2</strong>, <strong>Add-on-Dip Zones</strong>, a <strong>Cycle Score (<code>0–100</code>)</strong>, Risk:Reward, and <strong>Indian post-tax profit previews</strong> (STCG vs. LTCG + STT) — with zero blank fields.</td></tr><tr><td><strong>2. TradingView-Style Charting</strong></td><td>Fast multi-pane charts (<code>1H</code>, <code>1D</code>, <code>1W</code>) on both desktop and phone, with <strong>NSE Delivery %</strong> overlaid beside Volume, indicators, drawings, price alerts, and one-click backtests.</td></tr><tr><td><strong>3. Indian Market Intelligence</strong></td><td>Official end-of-day NSE Bhavcopy delivery data, Bulk &amp; Block deals, Nifty 50 / India VIX / FII-DII Market Regime tracking, and BSE corporate filings (order wins, earnings, red flags) summarized in plain English.</td></tr><tr><td><strong>4. Multi-Day AI Equity Trader Desk</strong></td><td>Instead of chasing one-day spikes, the AI spots promising stocks, <strong>watches them across multiple trading days</strong>, checks filings and past lessons, issues clear <code>BUY NOW</code> / <code>HOLD</code> / <code>BOOK PROFIT</code> / <code>EXIT / SELL</code> views, and grades itself honestly on a paper-trading scorecard.</td></tr><tr><td><strong>5. Silent Shadow Options Lab</strong></td><td>A strictly <strong>paper-only sandbox</strong> for learning how multi-day Indian options behave (time decay, volatility, spreads vs. naked buying) with <strong>zero real-money risk and zero urgent alerts</strong>.</td></tr></tbody></table></div>
+<div class="callout callout-warning"><strong>Golden Rule:</strong> QuantDesk IN <strong>never</strong> asks AI to guess numbers or do math. Every price, percentage, indicator, trailing stop, profit target, tax estimate, charge, and option Greek is calculated by exact math formulas.</div></section><section class="doc-section" id="2-getting-started-passkeys-mobile-setup" data-section-title="2. getting started, passkeys &amp; mobile setup"><h2 class="sec-heading"><a class="anchor" href="#2-getting-started-passkeys-mobile-setup">#</a>2. Getting Started, Passkeys &amp; Mobile Setup</h2><h3 id="accepting-your-invite-creating-a-passkey-recommended">Accepting Your Invite &amp; Creating a Passkey (Recommended)</h3>
+<p>QuantDesk IN is <strong>passwordless-first</strong> — you sign in with your phone&#x27;s fingerprint, Face ID, or laptop security key instead of memorizing passwords:</p>
+<ol class="step-list">
+<li>Your admin creates your account and sends you a <strong>one-time setup link</strong> by email (or shares a QR code / copyable link).</li>
+<li>Open the link on your phone or browser and tap <strong>Set Up Passkey</strong>.</li>
+<li>Approve your device&#x27;s Fingerprint / Face ID / Windows Hello prompt.</li>
+<li>Once your first passkey is saved, <strong>password login automatically locks off</strong> for extra safety (if you ever use an older device without passkey support, your admin can grant a fallback exception).</li>
+</ol>
+<p><em>First-time accounts created with a temporary password can log in once with that password, and QuantDesk immediately guides you to enroll your passkey.</em></p>
+<h3 id="signing-into-the-web-app">Signing Into the Web App</h3>
+<ol class="step-list">
+<li>Open your QuantDesk Web address (for example <code>https://quant.kanini.online</code>).</li>
+<li>Complete the Cloudflare Access prompt if asked, and pass the quick bot-check on the login screen.</li>
+<li>Tap <strong>Sign in with Passkey</strong> (or enter your email/username if your account has password fallback enabled).</li>
+<li>Press <strong><code>/</code></strong> or <strong><code>⌘K</code></strong> (or tap the magnifying glass on phone web) at any time to jump to any stock.</li>
+</ol>
+<h3 id="installing-pairing-the-android-app-v130">Installing &amp; Pairing the Android App (<code>v1.3.0</code>)</h3>
+<ol class="step-list">
+<li>Sign into the Web app on your phone browser, open the <strong>Account Menu</strong> (top right) → <strong>Download Android App</strong>, and install <code>QuantDesk-IN.apk</code>.</li>
+<li><strong>Easiest sign-in (1-Scan QR Pairing):</strong> On your laptop Web app, open <strong>Account Menu → Pair Mobile App (QR)</strong>, then tap <strong>Scan QR</strong> on your phone&#x27;s login screen. That pre-fills your server address and connection settings automatically.</li>
+<li>Sign in with your <strong>Passkey</strong> (native Android Fingerprint / Face Unlock), and enable <strong>Biometric App Lock</strong> in Settings so your app even opens smoothly in Airplane Mode.</li>
+<li><strong>Automatic App Updates:</strong> UI improvements arrive silently over the air (OTA) the next time you open the app — no need to manually reinstall APKs for regular updates.</li>
+</ol>
+<h3 id="setting-up-phone-alerts-direct-push-optional-ntfy">Setting Up Phone Alerts (Direct Push + Optional <code>ntfy</code>)</h3>
+<p>QuantDesk IN supports <strong>native Android push notifications</strong> directly out of the box (no extra app needed!). You can also optionally connect <strong>ntfy</strong> if you prefer.</p>
+<ol class="step-list">
+<li>Open <strong>Settings → Notifications</strong> (Web or Mobile).</li>
+<li>On Android, allow notifications when prompted — QuantDesk automatically creates <strong>4 separate alert channels</strong> so urgent alerts never get buried:</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>Alert Channel</th><th>Urgency / Sound</th><th>What Arrives Here</th></tr></thead><tbody><tr><td><strong><code>URGENT_TRADES</code></strong></td><td>Loud / Urgent</td><td>High-conviction AI <code>BUY</code> / <code>STRONG BUY</code> ideas, <strong>Portfolio Stop Hit / Near Stop / Book Profit</strong> signals, Price Alerts, and <code>CRITICAL</code> red-flag filings.</td></tr><tr><td><strong><code>MOVERS_SCANNER</code></strong></td><td>Normal</td><td>Post-market movers digest, delivery surges, 52-week breakouts, <strong>Add on Dip</strong> opportunities, and AI watch-pipeline summary.</td></tr><tr><td><strong><code>INTEL_FILINGS</code></strong></td><td>Quiet</td><td>Quarterly results, annual reports, smaller order wins, and market filings.</td></tr><tr><td><strong><code>OPS_SYSTEM</code></strong></td><td>Quiet</td><td>8:45 AM broker login reminders, EOD sync status, backup health warnings, and the Sunday weekly scorecard digest (including a quiet Shadow Options summary).</td></tr></tbody></table></div>
+<ol class="step-list">
+<li>Toggle any channel on/off and tap <strong>Send Test Alert</strong> to confirm your phone rings.</li>
+<li><strong>One-tap deep linking:</strong> Tapping a stock alert opens <strong>QuantDesk IN straight on that stock&#x27;s chart</strong>.</li>
+</ol></section><section class="doc-section" id="3-finding-any-stock-unified-nse-bse-search" data-section-title="3. finding any stock (unified nse + bse search)"><h2 class="sec-heading"><a class="anchor" href="#3-finding-any-stock-unified-nse-bse-search">#</a>3. Finding Any Stock (Unified NSE + BSE Search)</h2><p>Every search bar — <strong>Global Search</strong> (<code>/</code> or <code>⌘K</code>), <strong>Chart Search</strong>, <strong>Add/Edit Holding</strong>, <strong>Screenshot Import</strong>, and <strong>Mobile Search</strong> (even offline!) — understands all of these at once:</p>
+<ul>
+<li><strong>NSE Symbol:</strong> e.g., <code>JPL</code>, <code>RELIANCE</code>, <code>TCS</code>, <code>HDFCBANK</code></li>
+<li><strong>BSE 6-Digit Scrip Code:</strong> e.g., <code>545004</code>, <code>500325</code></li>
+<li><strong>BSE Scrip ID:</strong> e.g., <code>RELIANCE</code></li>
+<li><strong>Company Name (NSE or BSE):</strong> e.g., <code>Jio Platforms</code>, <code>Varun Beverages</code></li>
+<li><strong>ISIN Code:</strong> e.g., <code>INE0BJO01010</code></li>
+<li><strong>Sector / Industry:</strong> e.g., <code>Technology</code>, <code>Financial Services</code></li>
+</ul>
+<p>Every result clearly displays the <strong>NSE Symbol</strong>, <strong><code>BSE: &lt;code&gt;</code></strong> badge (when available), <strong>Full Company Name</strong>, and <strong>Sector</strong>, so similarly named sister companies — like <strong><code>Jio Platforms Limited</code> (<code>JPL</code> · <code>BSE 545004</code>)</strong> and <strong><code>Jio Financial Services</code> (<code>JIOFIN</code> · <code>BSE 543940</code>)</strong> — are unmistakably distinct.</p></section><section class="doc-section" id="4-reading-the-market-regime-banner" data-section-title="4. reading the market regime banner"><h2 class="sec-heading"><a class="anchor" href="#4-reading-the-market-regime-banner">#</a>4. Reading the Market Regime Banner</h2><p>You will always see a colored <strong>Market Regime Pill</strong> in the top navigation bar (Web), inside the Portfolio Action Strip, and on the <strong>Pulse</strong> tab (Mobile). It tells you the health of the Indian market at a glance:</p>
+<div class="table-wrap"><table><thead><tr><th>Badge Color</th><th>State</th><th>Plain-English Meaning</th><th>What It Checks</th></tr></thead><tbody><tr><td><strong>Green</strong></td><td><strong><code>BULL_RISK_ON</code></strong></td><td>Healthy uptrend — breakouts and swing setups tend to follow through.</td><td>Nifty 50 is <strong>above both</strong> its 50-day and 200-day moving averages, and India VIX is below <code>18</code> (or unavailable).</td></tr><tr><td><strong>Amber</strong></td><td><strong><code>NEUTRAL_CHOPPY</code></strong></td><td>Sideways or mixed market — be selective, size smaller, wait for clean pullbacks.</td><td>Neither strictly bullish nor strictly bearish.</td></tr><tr><td><strong>Red</strong></td><td><strong><code>BEAR_RISK_OFF</code></strong></td><td>Defensive / stress market — protecting capital comes first.</td><td>Nifty 50 is <strong>below</strong> its 200-day moving average, <strong>OR</strong> India VIX is <code>22+</code>, <strong>OR</strong> 5-day breadth (<code>A/D &lt; 0.7</code>) and 5-day FII+DII flow (<code>&lt; -₹5,000 Cr</code>) are both weak.</td></tr></tbody></table></div>
+<p><strong>Automatic safety brake:</strong> In <strong><code>BEAR_RISK_OFF</code></strong>, QuantDesk automatically tightens portfolio trailing stops and downgrades new short-term <strong><code>SWING</code> BUY</strong> ideas from the AI to <strong><code>HOLD</code> / <code>WATCHING</code></strong>.</p>
+<h3 id="market-pulse-home-page-pulse-on-web-pulse-tab-on-mobile">Market Pulse Home Page (<code>/pulse</code> on Web, <strong>Pulse</strong> Tab on Mobile)</h3>
+<p>Opening QuantDesk lands you directly on <strong>Market Pulse</strong>, a plain-English health check of the entire Indian market:</p>
+<ul>
+<li><strong>Regime Gauge &amp; Active Multipliers:</strong> Shows Nifty 50, India VIX, the trailing 30-day VIX sparkline, and the exact stop/target multipliers active right now (e.g., <code>3.0× ATR Stop · 2.4σ Target</code> in calm bull trends).</li>
+<li><strong>Market Breadth Bar:</strong> Displays Advances vs. Declines, A/D Ratio, <strong><code>% &gt; 20/50/200-DMA</code></strong>, <strong>52-Week Highs vs. Lows</strong>, average Market Cycle Score, and a tone badge (<code>Broad Rally</code>, <code>Selective</code>, <code>Narrowing</code>, or <code>Oversold Washout</code>).</li>
+<li><strong>Sector Rotation Heatmap (<code>1D</code> / <code>1W</code> / <code>1M</code>):</strong> Color-coded tiles for every active sector showing average return, stock count, Delivery % spike, and top gainer. Tap any sector to jump straight to discovery setups.</li>
+<li><strong>Data Sync Observatory:</strong> A live 4-node strip showing your full data chain (<code>NSE/BSE Feed → TimescaleDB → cdn.kanini.online → Local Offline App</code>), including your phone&#x27;s local SQLite bar count and storage tier.</li>
+</ul></section><section class="doc-section" id="5-managing-portfolios-the-cyclic-portfolio-monitor" data-section-title="5. managing portfolios &amp; the cyclic portfolio monitor"><h2 class="sec-heading"><a class="anchor" href="#5-managing-portfolios-the-cyclic-portfolio-monitor">#</a>5. Managing Portfolios &amp; the Cyclic Portfolio Monitor</h2><p>Open <strong>Portfolio</strong> (Web or Mobile) to see your total value, P&amp;L, sector allocation bars, stop-loss coverage, and <strong>automatic quantitative guidance for every holding</strong>.</p>
+<h3 id="ways-to-add-your-holdings">Ways to Add Your Holdings</h3>
+<ol class="step-list">
+<li><strong>Import from Screenshot (Web &amp; Mobile):</strong></li>
+</ol>
+<ul>
+<li>Upload a screenshot (including <strong>long scrolling screenshots</strong>) from Zerodha Console/Kite, Groww, Paytm Money, or IndMoney.</li>
+<li>QuantDesk reads every row (including stocks, ETFs, and <strong>Mutual Funds</strong>), matches them strictly against NSE + BSE masters, and warns you clearly if any row looks ambiguous (<code>Needs Review</code> — click one of the suggested stock chips to pick the exact company).</li>
+<li><strong>Never silently drops sister companies or Mutual Funds:</strong> QuantDesk refuses to guess a lookalike company (e.g., it will never map <em>&quot;Jio Platforms Limited&quot;</em> to <em>Jio Financial Services</em>). Any unmatched Mutual Fund or BSE-only stock displays a clear amber banner showing its rupee value, with <strong>&quot;Save as Custom / MF&quot;</strong> switched <strong>ON</strong> by default so your invested total matches your broker screenshot!</li>
+</ul>
+<ol class="step-list">
+<li><strong>Import CSV (Web &amp; Mobile):</strong> Auto-detects <strong>Zerodha Console</strong>, <strong>Groww</strong>, and <strong>CDSL / Generic</strong> CSV files.</li>
+<li><strong>Sync Connected Brokers:</strong> Link <strong>Zerodha Kite Personal</strong> or <strong>Paytm Money</strong> in <strong>Settings → Broker Connections</strong> (encrypted securely per user). Daily tokens expire each morning — QuantDesk sends a quiet <strong>8:45 AM</strong> reminder to refresh.</li>
+<li><strong>Add Manual Holding:</strong> Tap <strong>+ Add Holding</strong>, search by NSE/BSE/Name/ISIN, and enter quantity, average buy price, optional buy date, stop loss, target, and notes.</li>
+</ol>
+<h3 id="editing-any-holding-manually-full-edit">Editing Any Holding Manually (Full Edit)</h3>
+<p>Tap the <strong>Edit</strong> pencil icon on any holding row/card (or inside the Breakdown Drawer/Sheet) to edit <strong>every detail</strong>:</p>
+<ul>
+<li><strong>Change Stock / Symbol:</strong> Pick the exact NSE/BSE stock if a past import mapped the wrong ticker. Changing to a stock you already own automatically asks if you want to <strong>Merge</strong> (combining quantities and recalculating weighted average price).</li>
+<li><strong>Quantity &amp; Average Buy Price (₹)</strong></li>
+<li><strong>Buy Date</strong> (used to check whether your sale qualifies for lower <code>LTCG</code> tax vs. <code>STCG</code>)</li>
+<li><strong>Stop Loss &amp; Target Price</strong> (leave blank for <strong>Auto</strong>, enter a number for <strong>Manual</strong>, or tap <strong>Reset to Auto</strong> anytime)</li>
+<li><strong>Notes</strong></li>
+</ul>
+<p><em>(Delegated family/team accounts with <code>Read-only</code> permission see the Edit buttons disabled cleanly.)</em></p>
+<h3 id="understanding-the-cyclic-portfolio-monitor-zero-blank-fields">Understanding the Cyclic Portfolio Monitor (Zero Blank Fields!)</h3>
+<p>Every holding automatically gets computed levels right on the Portfolio page — updated nightly after market close or anytime you tap <strong>Recalculate</strong>:</p>
+<ul>
+<li><strong>Action Command Strip (Top):</strong> Shows Market Regime + India VIX, your Portfolio <strong>Average Cycle Score (<code>0–100</code>)</strong>, <strong>Bookable Profit at Target 1 (₹)</strong>, <strong>Recalculate</strong> button, sort menu (<code>Urgency</code>, <code>Cycle Score</code>, <code>P&amp;L %</code>, <code>Weight %</code>), and one-tap filter pills (<code>All</code>, <code>Book Profit</code>, <code>Add on Dip</code>, <code>Stop Alerts</code>, <code>Weakness</code>, <code>Hold</code>).</li>
+<li><strong>Action Signal Pills:</strong></li>
+<li><strong><code>STOP HIT</code></strong> <em>(Red)</em> — Price closed at or below your Stop Loss. Review exit immediately.</li>
+<li><strong><code>NEAR STOP</code></strong> <em>(Amber)</em> — Within 3% of your Stop Loss. Watch closely.</li>
+<li><strong><code>BOOK 40%</code></strong> <em>(Green)</em> — Reached Target 2 or highly overextended (<code>Cycle &gt;= 78</code>) with strong gains.</li>
+<li><strong><code>BOOK 25%</code></strong> <em>(Mint)</em> — Reached Target 1 or stretched (<code>Cycle &gt;= 70</code>) with <code>&gt;= 8%</code> profit.</li>
+<li><strong><code>ADD DIP</code></strong> <em>(Cyan)</em> — Pulled back into the accumulation zone while its long-term uptrend is <strong>still healthy</strong> (and position weight is under <code>15%</code>).</li>
+<li><strong><code>WEAKNESS</code></strong> <em>(Orange)</em> — Looks oversold, <strong>but</strong> long-term trend is broken — QuantDesk refuses to suggest averaging down into a falling knife.</li>
+<li><strong><code>HOLD</code></strong> <em>(Slate)</em> — Core position intact; keep holding.</li>
+<li><strong>Visual Price Range Ladder:</strong> A compact bar on every row showing <strong>SL</strong> (red) → <strong>ADD zone</strong> (cyan band) → <strong>Current Price</strong> (glowing dot) → <strong>T1</strong> (green) → <strong>T2</strong> (gold) at a glance.</li>
+<li><strong>Cycle Score Bar (<code>0–100</code>):</strong> Tells you whether a stock is cheap/oversold (<code>0–25 Deep Value</code>, <code>26–40 Accumulation</code>), normal (<code>41–65 Fair Value</code>), or heated (<code>66–78 Stretched</code>, <code>79–100 Overextended</code>).</li>
+<li><strong><code>Auto</code> vs. <code>Manual</code> Badges:</strong> QuantDesk tracks an automatic trailing stop that ratchets <strong>up</strong> as the stock climbs (and automatically resets if a stock split happens). Enter your own stop or target anytime to override it — the badge switches to <strong><code>Manual</code></strong>, while the reference <code>Auto</code> value stays visible underneath.</li>
+</ul>
+<h3 id="deep-quantitative-breakdown-tap-any-holding">Deep Quantitative Breakdown (Tap Any Holding)</h3>
+<p>Tapping any holding opens a detailed panel (Drawer on Web / Bottom Sheet on Mobile) showing:</p>
+<ul>
+<li><strong>Recommended Action &amp; Suggested Share Quantity</strong></li>
+<li><strong>Indian Net Profit Preview (2026 Rates):</strong> Shows Gross Gain, estimated <strong>0.1% STT + ₹16 charges</strong>, <strong>STCG (<code>20.8%</code>) vs. LTCG (<code>13.0%</code> after 365 days)</strong> tax estimate, and your <strong>estimated net cash profit</strong> (with a reminder about the ₹1.25L annual LTCG exemption).</li>
+<li><strong>Technical &amp; Cycle Metrics Grid:</strong> <code>RSI(14)</code>, <code>Z-Score (20 &amp; 50)</code>, <code>Bollinger %B</code>, <code>ATR(14)</code>, <code>20/50/200-DMA</code>, <code>52W Range %</code>, <code>5D vs 20D Delivery %</code>, <code>Peak Close Tracked</code>, and <code>Regime Profile</code>.</li>
+<li><strong>Transparent &quot;Calculation Breakdown&quot;:</strong> Shows the exact live numbers plugged into every formula (Stop Loss, Target 1, Target 2, Add-More Zone, and Cycle Score) plus plain-English bullets explaining <em>why</em> that signal fired.</li>
+<li><strong>One-Tap Chart &amp; Deep AI Check:</strong> Jump directly to the stock&#x27;s chart with its levels.</li>
+</ul>
+<h3 id="post-import-holding-sanity-check-catching-wrong-tickers-automatically">Post-Import Holding Sanity Check (Catching Wrong Tickers Automatically)</h3>
+<p>After importing a screenshot or CSV (or anytime you tap <strong>Sanity Check</strong> on Portfolio), QuantDesk compares every holding&#x27;s buy price against its historical 52-week and all-time trading range — without false alarms on genuine multibaggers, stock splits, or new IPOs.</p>
+<ul>
+<li>If a holding looks mismatched (for example, a ₹1,200 stock accidentally mapped to a ₹250 lookalike), QuantDesk highlights it in a warning banner with <strong>1-click candidate replacement chips</strong> ranked by company name <strong>and</strong> price match.</li>
+<li><strong>QuantDesk never silently changes your holdings</strong> — you decide whether to apply a replacement or dismiss the flag.</li>
+</ul>
+<h3 id="watchlist-entry-timing-radar-1-risk-position-sizer">Watchlist Entry Timing Radar &amp; 1% Risk Position Sizer</h3>
+<p>Switch to <strong>Portfolio → Watchlist Radar</strong> (Web or Mobile) to get the same clear quantitative guidance <em>before</em> you buy:</p>
+<ul>
+<li><strong>Archetype Badge &amp; Buy-Zone Ladder:</strong> Shows whether a stock behaves like a <strong>Compounder</strong>, <strong>Cyclic</strong>, <strong>Momentum Breakout</strong>, or <strong>Structurally Weak</strong> stock, alongside its ideal <strong>Buy Zone</strong>, <strong>Deep Value</strong>, <strong>Suggested Stop</strong>, and <strong>Target 1</strong>.</li>
+<li><strong>4-Point Entry Checklist:</strong> Color-coded dots show at a glance whether Trend, Pullback/Cycle, Volume/Delivery, and Risk:Reward are aligned.</li>
+<li><strong>Interactive 1% Risk Position Sizer:</strong> Choose your capital (₹) and risk per trade (<code>0.5%</code>, <code>1%</code>, <code>1.5%</code>, <code>2%</code>) to see exact recommended share count and rupee allocation — automatically capped at <strong>15% single-stock weight</strong> to protect diversification.</li>
+<li><strong>1-Click Mark Purchased → Portfolio:</strong> When you buy a watched stock, tap <strong>Buy</strong> to record it straight into your holdings (automatically merging with weighted-average price if you already own shares) and inspect every formula inside <strong>Show Math</strong>.</li>
+</ul>
+<h3 id="sector-allocation-cap-warning-25">Sector Allocation &amp; Cap Warning (<code>&gt; 25%</code>)</h3>
+<p>Every holding now resolves to a clean canonical sector (including ETFs, Mutual Funds, and newly listed stocks). An amber banner warns you whenever a single sector exceeds <strong>25%</strong> of your portfolio value.</p></section><section class="doc-section" id="6-how-the-ai-equity-trader-desk-works-multi-day-lifecycle" data-section-title="6. how the ai equity trader desk works (multi-day lifecycle)"><h2 class="sec-heading"><a class="anchor" href="#6-how-the-ai-equity-trader-desk-works-multi-day-lifecycle">#</a>6. How the AI Equity Trader Desk Works (Multi-Day Lifecycle)</h2><div class="diagram-card"><div class="diag-title">Multi-Day AI Trader Lifecycle</div><pre class="mermaid">flowchart LR
+  A[&quot;Spotted&quot;] --&gt; B[&quot;Watching (Multi-Day)&quot;]
+  B --&gt; C[&quot;BUY NOW&quot;]
+  B --&gt; D[&quot;Discarded (10d)&quot;]
+  C --&gt; E[&quot;Holding&quot;]
+  E --&gt; F[&quot;Book Profit / Exit&quot;]
+  F --&gt; G[&quot;Post-Mortem Memory&quot;]</pre><div class="diag-cap">Stocks are observed across multiple sessions rather than chasing single-day spikes.</div></div><p>Most alert bots blindly shout &quot;BUY!&quot; after a single green candle. QuantDesk&#x27;s <strong>AI Trader Desk</strong> behaves like a patient human trader across <strong>multiple days</strong>:</p>
+<ol class="step-list">
+<li><strong><code>SPOTTED</code> → <code>WATCHING</code>:</strong> Each evening after market close, scanners flag liquid leaders from <code>Top Movers</code>, <code>Delivery Surge</code>, and <code>52W Breakout</code> into the <strong>AI Watch Pipeline</strong>.</li>
+<li><strong>Multi-Day Observation:</strong> Checks whether price holds up, <strong>Delivery %</strong> stays strong, RVOL confirms the move, and filings show no red flags. Fading ideas move to <strong><code>DISCARDED</code></strong> after 10 sessions; clean setups upgrade to <strong><code>BUY_NOW</code></strong>.</li>
+<li><strong><code>BUY_NOW</code> → <code>HOLDING</code>:</strong> On high-conviction <code>BUY</code> / <code>STRONG_BUY</code> ideas (<code>&gt;= 70%</code> confidence), QuantDesk logs a <strong>virtual paper trade</strong> and pushes an <strong><code>URGENT_TRADES</code></strong> alert.</li>
+<li><strong><code>BOOK_PROFIT</code>:</strong> When an objective <strong>Overpriced / Stretch Score (<code>0–100</code>)</strong> crosses <strong><code>65</code></strong>, the AI evaluates trimming profits.</li>
+<li><strong><code>EXIT_SELL</code> &amp; Post-Mortem (<code>CLOSED</code>):</strong> If a stop breaks or a red-flag filing invalidates the thesis, the trade closes and the AI records a short <strong>2–3 sentence lesson</strong> in long-term memory so it learns from every outcome.</li>
+</ol>
+<h3 id="reading-the-ai-research-dossier">Reading the AI Research Dossier</h3>
+<ul>
+<li><strong>Thesis Tab:</strong> Action badge, Horizon (<code>SWING</code> / <code>POSITIONAL</code> / <code>LONG_TERM</code>), Confidence %, Entry / Stop / Targets, <strong>Position Size Calculator</strong> (enter your capital and max risk %), Bull/Bear cases, Invalidation Triggers, and <strong>Run Deep AI Analysis</strong>.</li>
+<li><strong>Fundamentals Tab:</strong> Valuation band, P/E vs. 5-year median &amp; Z-score, PEG, ROE, ROCE, D/E, OPM, YoY growth, Free Cash Flow, Promoter Holding %, and Pledge %.</li>
+<li><strong>Filings &amp; News Tab:</strong> BSE corporate announcements and headlines with category tags (<code>ORDER_WIN</code>, <code>EARNINGS</code>, <code>RESIGNATION_RED_FLAG</code>), severity, <code>order_pct_of_mcap</code>, PDF links, and <strong>Extract with AI</strong>.</li>
+<li><strong>Agent Trace Tab &amp; AI Brain (<code>/ai-brain</code> on Web, Scanner → AI Pipe on Mobile):</strong> Open <strong>AI Brain</strong> to view the 5-stage visual Kanban pipeline (<strong>Discovered → Quant Pre-Screen → AI Researching → Buy / Watch Verdict → Rejected</strong>), queue any stock in 1 click, and click any card to inspect its <strong>Visual ReAct Trace Explorer</strong>:</li>
+<li><strong>Bull vs. Bear Scorecard:</strong> Dual opposing bar comparing Bull Catalysts vs. Bear Risks.</li>
+<li><strong>Step-by-Step ReAct Timeline:</strong> Every thought, tool input/output, and latency.</li>
+<li><strong>BSE PDF RAG Citations:</strong> Highlighted filing excerpts with source, date, and page badge.</li>
+<li><strong>Model Telemetry Badge:</strong> Exact model name, token count, and runtime latency.</li>
+</ul></section><section class="doc-section" id="7-mastering-the-chart-workspace-web-mobile" data-section-title="7. mastering the chart workspace (web &amp; mobile)"><h2 class="sec-heading"><a class="anchor" href="#7-mastering-the-chart-workspace-web-mobile">#</a>7. Mastering the Chart Workspace (Web &amp; Mobile)</h2><ul>
+<li><strong>Timeframes:</strong> <strong><code>1H</code></strong> (intraday hourly), <strong><code>1D</code></strong> (daily swing), and <strong><code>1W</code></strong> (weekly long-term). Toggle <strong><code>HA</code></strong> on Web for Heikin-Ashi candles.</li>
+<li><strong>Overlays:</strong> <code>EMA 9/20/50/200</code>, <code>SMA 200</code>, <code>BB</code> (Bollinger Bands), <code>Supertrend</code>, <code>VWAP</code> (<code>1H</code>), <code>S/R</code> (auto Support &amp; Resistance), and <strong><code>AI Lines</code></strong> (active AI thesis &amp; stop/target levels).</li>
+<li><strong>Sub-Panes:</strong> <strong>Vol + Delivery %</strong> (default ON), <strong>RSI(14)</strong> (default ON), <strong>MACD</strong>, <strong>ATR</strong>, and <strong>RS vs. Nifty 50</strong>.</li>
+<li><strong>Markers:</strong> Toggle <strong>AI Signals</strong>, <strong>Filings</strong>, <strong>Candle Patterns</strong>, and <strong>Backtest Trades</strong>.</li>
+<li><strong>Drawings &amp; Price Alerts (Web):</strong> Place horizontal lines, trendlines, Fibonacci retracements, measure bars, or set <strong><code>ABOVE</code> / <code>BELOW</code> Price Alerts</strong> checked every 10 minutes during market hours (saved per user).</li>
+<li><strong>Glass-Box Archetype &amp; Chart Overlays (Web &amp; Mobile):</strong> Every chart classifies the stock into <strong><code>COMPOUNDER</code></strong>, <strong><code>CYCLIC</code></strong>, <strong><code>MOMENTUM_BREAKOUT</code></strong>, or <strong><code>STRUCTURAL_WEAK</code></strong> with a <strong>Show Math</strong> breakdown and strategy playbook. Toggle visual overlays directly on the chart: shaded <strong>Add-More / T1 / T2 Zone Bands</strong>, ratcheting <strong>Trailing Stop staircase</strong>, <strong>Cycle Score (<code>0–100</code>)</strong>, <strong>Delivery % vs. 20D avg</strong>, and <strong>Buy / Add / Trim / Stop</strong> markers (all working offline on Mobile).</li>
+<li><strong>Auto History Backfill:</strong> Opening a newly added stock with sparse history automatically fetches its full daily price history in the background.</li>
+</ul>
+<p><em>(Charts powered by TradingView Lightweight Charts (Apache-2.0); license attribution is shown in Settings so the chart canvas stays completely uncluttered.)</em></p></section><section class="doc-section" id="8-scanners-on-chart-backtesting" data-section-title="8. scanners &amp; on-chart backtesting"><h2 class="sec-heading"><a class="anchor" href="#8-scanners-on-chart-backtesting">#</a>8. Scanners &amp; On-Chart Backtesting</h2><p>QuantDesk automatically filters out penny stocks (<code>&lt; ₹20</code>), low-liquidity names (<code>&lt; ₹5 Cr</code> 20-day average turnover), and circuit-locked stocks.</p>
+<div class="table-wrap"><table><thead><tr><th>Scanner Tab</th><th>What It Finds</th></tr></thead><tbody><tr><td><strong>Discovery Funnel</strong> <em>(Default)</em></td><td>4 persistent presets (<code>Cyclic Pullback</code>, <code>Compounder Dip</code>, <code>Delivery Breakout</code>, <code>High RS Movers</code>) showing the live filter funnel (<code>Universe → Liquidity → Trend → Trigger</code>), <strong>Rule Match Pills</strong>, <strong>Near-Misses</strong> (stocks 1 rule away with exact numeric gap), <strong>Scan History</strong> replay, and 1-click <strong>+ Watchlist</strong>.</td></tr><tr><td><strong>Top Movers</strong></td><td>Liquid gainers/losers over <code>1D</code>, <code>1W</code>, or <code>1M</code> with RVOL and Delivery %.</td></tr><tr><td><strong>Delivery Surge</strong></td><td>Stocks up <code>&gt;= 3%</code> with <code>RVOL &gt;= 2.0</code> and heavy delivery (<code>&gt;= 55%</code> or <code>&gt;= 1.4×</code> 20D avg).</td></tr><tr><td><strong>52W Breakout</strong></td><td>Leaders within <code>3%</code> of their 52-week high with aligned EMAs and healthy RSI (<code>55–78</code>).</td></tr><tr><td><strong>Quality Pullback</strong></td><td>Strong stocks above <code>SMA200</code> pulled back to <code>RSI &lt;= 32</code>.</td></tr><tr><td><strong>Value Compounder</strong></td><td>Historically cheap (<code>pe_zscore &lt;= -0.5</code>), growing, high ROCE, low pledge.</td></tr><tr><td><strong>Bulk &amp; Block Deals</strong></td><td>Recent institutional bulk &amp; block transactions.</td></tr><tr><td><strong>AI Watch Pipeline</strong></td><td>Multi-day lifecycle board with days watched, move %, Overpriced Score, and <strong>Evaluate Now</strong>.</td></tr></tbody></table></div>
+<p><strong>Backtest &amp; What-If Studio (<code>/backtest</code> on Web, Chart → Backtest → What-If Studio on Mobile):</strong> Compare <strong>Cyclic Partial + Chandelier</strong> (trim 25% into stretched rallies while trailing the core), <strong>Trend Chandelier</strong>, <strong>SMA 20/50 Crossover</strong>, or <strong>RSI Mean Reversion</strong> side-by-side against <strong>Buy &amp; Hold</strong>. View the <strong>Equity Curve</strong>, <strong>Underwater Drawdown Chart</strong>, itemized <strong>2026 Indian Delivery Friction Breakdown</strong> (<code>0.1%</code> STT buy/sell, <code>0.015%</code> stamp duty, NSE/SEBI/GST, <code>₹15.93</code> DP charge, <code>20.8%</code> STCG vs. <code>13.0%</code> LTCG), and the full <strong>Trade-by-Trade Ledger</strong>.</p>
+<p><strong>On-Chart Backtesting:</strong> Pick <strong><code>EMA_CROSS</code></strong>, <strong><code>RSI_PULLBACK</code></strong>, <strong><code>SUPERTREND_FOLLOW</code></strong>, or <strong><code>BREAKOUT_52W</code></strong>, click <strong>Run Backtest</strong>, and compare Total Return, CAGR, <strong>Nifty 50 Benchmark</strong>, <strong>Alpha</strong>, Win Rate, Profit Factor, Max Drawdown, and realistic <strong>Indian delivery charges</strong>. Signals always execute on the <strong>next bar&#x27;s open</strong> (no peeking ahead).</p></section><section class="doc-section" id="9-auditing-the-equity-bot-paper-trading-scorecard" data-section-title="9. auditing the equity bot (paper-trading scorecard)"><h2 class="sec-heading"><a class="anchor" href="#9-auditing-the-equity-bot-paper-trading-scorecard">#</a>9. Auditing the Equity Bot (Paper-Trading Scorecard)</h2><p>Track the AI&#x27;s honest hypothetical performance on <strong>Scorecard</strong> (Web &amp; Mobile) after Indian delivery charges:</p>
+<ul>
+<li><strong>Win Rate %</strong>, <strong>Profit Factor</strong>, <strong>Expectancy %</strong>, <strong>Max Drawdown %</strong>, and <strong>Avg Alpha vs. Nifty 50 %</strong></li>
+<li><strong>Horizon Breakdown</strong> (<code>SWING</code>, <code>POSITIONAL</code>, <code>LONG_TERM</code>)</li>
+<li><strong>Manual Close</strong> button on any open trade to lock mark-to-market results and trigger a post-mortem lesson.</li>
+</ul></section><section class="doc-section" id="10-learning-multi-day-options-with-the-silent-shadow-options-lab" data-section-title="10. learning multi-day options with the silent shadow options lab"><h2 class="sec-heading"><a class="anchor" href="#10-learning-multi-day-options-with-the-silent-shadow-options-lab">#</a>10. Learning Multi-Day Options with the Silent Shadow Options Lab</h2><div class="callout callout-warning"><strong>Safety Promise:</strong> The <strong>Shadow Options Lab</strong> runs strictly in <strong><code>SILENT_SHADOW_ONLY</code></strong> paper mode — virtual money only, zero urgent alerts, never a real-money trade suggestion.</div>
+<ul>
+<li>Open <strong>Options Lab</strong> (Web) or the <strong>Options Lab</strong> button inside <strong>Scorecard</strong> (Mobile).</li>
+<li>Uses free official NSE F&amp;O daily data with dynamic lot sizes (e.g., <code>NIFTY = 65</code>, <code>BANKNIFTY = 30</code>), entering contracts with <strong><code>10–35</code> days to expiry</strong> and <strong>auto-exiting at <code>DTE &lt;= 2</code> trading days</strong>.</li>
+<li>Applies realistic <strong>Budget 2026 Indian F&amp;O charges</strong> (<code>0.15%</code> STT on sell/exercise legs, <code>₹20</code> flat brokerage/leg/side, fees + <code>18%</code> GST, <code>0.50%</code> slippage).</li>
+<li>Pairs <strong>Naked Buying</strong> (<code>LONG_CALL</code> / <code>LONG_PUT</code>) vs. <strong>Defined-Risk Spreads</strong> (<code>BULL_CALL_SPREAD</code> / <code>BEAR_PUT_SPREAD</code>) and <strong><code>IRON_CONDOR</code></strong> in calm high-IV markets so you can watch how time decay (<strong>Theta Drag</strong>) impacts real outcomes.</li>
+<li>Includes a full <strong>Glass-Box Options Lab</strong> (<code>OI Wall</code> | <code>Payoff</code> | <code>Shadow Trades</code>):</li>
+<li><strong>OI Wall &amp; Max Pain Chart:</strong> Mirrored Call OI vs. Put OI bars by strike highlighting <strong>ATM</strong>, <strong>Call Wall</strong>, <strong>Put Wall</strong>, <strong>Max Pain</strong>, <strong>PCR (OI)</strong>, and <strong>ATM IV &amp; Percentile</strong>.</li>
+<li><strong>Interactive Expiry + T+0 Payoff Builder:</strong> 1-click presets (<strong>Bull Call</strong>, <strong>Bear Put</strong>, <strong>Iron Condor</strong>, <strong>Short Strangle</strong>, <strong>Long Straddle</strong>) with editable legs, plotting <strong>Expiry P&amp;L</strong> (solid) overlaid with <strong>T+0 Black-Scholes curve</strong> (dashed cyan), breakevens, Probability of Profit (<code>PoP %</code>), Max Profit/Loss, and live <strong>Greeks</strong> (<code>Δ</code>, <code>Γ</code>, <code>Θ/day</code>, <code>Vega</code>).</li>
+<li><strong>Shadow Expectancy Board:</strong> Tracks cumulative simulated P&amp;L, Win Rate, Profit Factor, Expectancy (₹), Max Drawdown, and every paired shadow trade.</li>
+</ul></section><section class="doc-section" id="11-offline-mode-family-accounts-admin-tools" data-section-title="11. offline mode, family accounts &amp; admin tools"><h2 class="sec-heading"><a class="anchor" href="#11-offline-mode-family-accounts-admin-tools">#</a>11. Offline Mode, Family Accounts &amp; Admin Tools</h2><h3 id="offline-first-mobile-app-instant-open-airplane-mode-ready">Offline-First Mobile App (Instant-Open &amp; Airplane Mode Ready!)</h3>
+<p>Your phone keeps a compact local copy of your <strong>holdings</strong>, <strong>Cyclic Monitor signals/formulas</strong>, <strong>Market Pulse snapshot</strong>, <strong>Discovery Funnels</strong>, <strong>watchlists &amp; Radar</strong>, <strong>drawings</strong>, <strong>AI dossiers</strong>, <strong>Scanners</strong>, <strong>Options chains</strong>, and <strong>price history</strong> (with <strong>6 configurable storage tiers</strong> in <strong>Settings → Offline Storage</strong>, accelerated by fast CDN downloads and background sync on Android).</p>
+<ul>
+<li><strong>Instant-Open with Zero Prominent Startup Spinner:</strong> Every screen paints your cached local data immediately on frame 1. Background delta sync and silent OTA checks wait until after launch and show only an <strong>ultra-thin, translucent top hairline shimmer</strong> (never a giant spinning circle). Pulling down manually still shows the normal refresh gesture.</li>
+<li><strong>Seamless Resume:</strong> Minimizing and returning to the app keeps you right where you left off — biometric unlock runs <strong>only on true cold launches</strong>, never every time you switch apps.</li>
+<li>Edits made offline queue safely in an outbox and sync when you reconnect.</li>
+<li>When offline, a tiny muted corner dot shows <code>Offline</code> (or <code>Offline · N</code> pending edits).</li>
+</ul>
+<h3 id="family-team-accounts-delegated-portfolios">Family / Team Accounts &amp; Delegated Portfolios</h3>
+<p>QuantDesk supports <strong>3 account roles</strong>:</p>
+<ul>
+<li><strong><code>member</code>:</strong> Full access to your own portfolio, watchlists, drawings, alerts, and edits.</li>
+<li><strong><code>operator</code>:</strong> Can manage your own portfolio <strong>plus</strong> any family/client portfolio explicitly shared with you (<code>read</code> = view-only; <code>manage</code> = full edits including symbol, qty, avg price, stops, targets, and imports). Switch accounts anytime using the <strong>Portfolio Scope Switcher</strong> pill.</li>
+<li><strong><code>admin</code>:</strong> Full system access and management across all accounts.</li>
+</ul>
+<p><em>Note: Delegated portfolios stay live-only on mobile and are never mixed into your offline device cache.</em></p>
+<h3 id="admin-ops-control-center-top-of-settings">Admin &amp; Ops Control Center (Top of Settings)</h3>
+<p>Admins see <strong>Admin &amp; Ops</strong> promoted right to the <strong>top of Settings</strong> (Web &amp; Mobile) with 5 tabs:</p>
+<ul>
+<li><strong>Users:</strong> Create invite-only accounts, send plain-text passkey setup emails, copy QR/invite links, edit email/username/role safely (without breaking existing passkeys!), toggle password-fallback/exemptions, revoke active sessions, or deactivate/delete accounts (with built-in anti-lockout guards).</li>
+<li><strong>Delegations:</strong> Grant or revoke <code>operator → target user</code> (<code>read</code> / <code>manage</code>) portfolio access.</li>
+<li><strong>Ops &amp; Jobs:</strong> Live service status, <strong>11 scheduled jobs</strong> with 1-tap <strong>Run Now</strong>, CDN pack/snapshot publishers, and backup/storage health.</li>
+<li><strong>Audit Log:</strong> Complete history of logins, invites, passkey events, and delegated portfolio edits (<code>before</code> / <code>after</code> diffs).</li>
+<li><strong>Diagnostics:</strong> One-tap health checks across Postgres, <code>agy-gateway</code>, SMTP email, FCM push, and CDN.</li>
+</ul>
+<h3 id="independent-status-page-statuskaninionline">Independent Status Page (<code>status.kanini.online</code>)</h3>
+<p>Check <strong><code>https://status.kanini.online</code></strong> from any phone or browser anytime — it runs off-box in Cloudflare&#x27;s cloud, so you can see live uptime, response latency, and missed scheduled jobs <strong>even if your home server is offline</strong>.</p></section><section class="doc-section" id="12-daily-5-minute-routine-alerts-troubleshooting-faq" data-section-title="12. daily 5-minute routine, alerts &amp; troubleshooting faq"><h2 class="sec-heading"><a class="anchor" href="#12-daily-5-minute-routine-alerts-troubleshooting-faq">#</a>12. Daily 5-Minute Routine, Alerts &amp; Troubleshooting FAQ</h2><h3 id="suggested-daily-routine-ist">Suggested Daily Routine (IST)</h3>
+<ol class="step-list">
+<li><strong>8:45 AM (Before Open):</strong> If you receive a quiet broker reminder, refresh your Zerodha / Paytm Money daily token.</li>
+<li><strong>9:15 AM – 3:30 PM (Market Hours):</strong> Only watch for loud <strong><code>URGENT_TRADES</code></strong> pings (high-conviction ideas, stop-loss hits, price alerts, or critical filings).</li>
+<li><strong>7:00–7:30 PM (After EOD Sync):</strong> Review your updated <strong>Cyclic Portfolio Monitor</strong> action strip (<code>Book Profit</code> / <code>Add on Dip</code> / <code>Stop Alerts</code>) and the <strong>AI Watch Pipeline</strong> digest.</li>
+<li><strong>Sunday 8:00 PM:</strong> Read your weekly scorecard digest covering Equity Bot win rate, Alpha vs. Nifty 50, and the quiet Shadow Options summary.</li>
+</ol>
+<h3 id="troubleshooting-faq">Troubleshooting FAQ</h3>
+<ul>
+<li><strong>I didn&#x27;t receive my Passkey invite email.</strong> Check your Spam/Junk folder for a plain-text message with subject containing <code>Account setup link</code>. Your admin can also resend it or copy the 1-time setup link / QR code directly from <strong>Admin &amp; Ops → Users</strong>.</li>
+<li><strong>My screenshot import shows fewer total rupees than my broker app.</strong> Look for the amber banner in the import preview showing unmatched rows (typically Mutual Funds or BSE-only stocks). Leave <strong>&quot;Save as Custom / MF&quot;</strong> checked ON so every rupee is saved accurately, and click any candidate chip on rows marked <code>Needs Review</code>.</li>
+<li><strong>A holding shows a wrong company or wrong Avg Buy Price.</strong> Tap the <strong>Edit</strong> pencil icon on that holding row (or inside its breakdown panel), search by NSE symbol, BSE 6-digit code, or company name, select the right stock, adjust Qty/Avg Price, and save. Your P&amp;L, sector, and Cyclic Monitor recalculate immediately.</li>
+<li><strong>I didn&#x27;t get a push notification on Android.</strong> Open <strong>Settings → Notifications</strong>, verify the category toggle is ON, tap <strong>Send Test Alert</strong>, and confirm Android hasn&#x27;t blocked QuantDesk IN notifications or put it in deep battery sleep.</li>
+<li><strong>Zerodha sync says my token expired / <code>400</code>.</strong> SEBI/Zerodha tokens reset daily. Reconnect in <strong>Settings → Broker Connections</strong>.</li>
+<li><strong>Backups &amp; Emergency Recovery:</strong> Your accounts, holdings, watchlists, drawings, AI theses, and memories are automatically encrypted and backed up to Cloudflare R2 every <strong>5 minutes</strong> whenever anything changes (with Vault backed up separately every 15 min). See <strong>Disaster Recovery Runbook</strong> (<code>docs/DISASTER_RECOVERY.md</code> in repository) for the offline checklist.</li>
+</ul></section>
+
+    <footer>
+      Auto-generated from clean Markdown source · Hash <code>ae98afcd5a</code> · <a href="../">← All Docs</a>
+    </footer>
+  </main>
+</div>
+
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+  const rawMermaid = Array.from(document.querySelectorAll('.mermaid')).map(el => ({
+    el,
+    code: el.textContent || ''
+  }));
+
+  async function renderMermaid(theme) {
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: theme === 'light' ? 'default' : 'dark',
+      fontFamily: 'Inter, sans-serif'
+    });
+    for (const item of rawMermaid) {
+      item.el.removeAttribute('data-processed');
+      item.el.textContent = item.code;
+    }
+    try {
+      await mermaid.run({ querySelector: '.mermaid' });
+    } catch (err) {
+      console.warn('Mermaid render warning:', err);
+    }
+  }
+
+  const root = document.documentElement;
+  const saved = localStorage.getItem('docs-theme') || 'dark';
+  root.setAttribute('data-theme', saved);
+  const btn = document.getElementById('themeToggle');
+  btn.textContent = saved === 'light' ? '🌙' : '☀️';
+  await renderMermaid(saved);
+
+  btn.addEventListener('click', async () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('docs-theme', next);
+    btn.textContent = next === 'light' ? '🌙' : '☀️';
+    await renderMermaid(next);
+  });
+</script>
+<script>
+  function copyCode(btn) {
+    const code = btn.closest('.code-wrap').querySelector('code').textContent || '';
+    navigator.clipboard.writeText(code).then(() => {
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = prev, 1400);
+    });
+  }
+
+  const sidebar = document.getElementById('sidebar');
+  document.getElementById('tocToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+  document.querySelectorAll('.toc-link').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+  // Active TOC scroll-spy
+  const links = Array.from(document.querySelectorAll('.toc-link'));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.dataset.target === en.target.id));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.doc-section[id]').forEach(s => obs.observe(s));
+
+  // Instant section filter
+  document.getElementById('docSearch').addEventListener('input', (e) => {
+    const q = (e.target.value || '').trim().toLowerCase();
+    document.querySelectorAll('.doc-section[id]').forEach(sec => {
+      const match = !q || sec.textContent.toLowerCase().includes(q);
+      sec.classList.toggle('hidden-search', !match);
+    });
+  });
+</script>
+</body>
+</html>
